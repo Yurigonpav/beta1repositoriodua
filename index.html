@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa de Apoio - Materiais Concretos de Química DUA</title>
+    <style>
+        /* Reset e estilos gerais modernizados */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Nova paleta de cores em azul moderna */
+            --primary: #1a3a5f;
+            --secondary: #2c5aa0;
+            --accent: #4a90e2;
+            --accent-light: #6ba8e8;
+            --light: #f0f7ff;
+            --dark: #0a1a2a;
+            --contrast: #2d3748;
+            --background: #ffffff;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--contrast);
+            background-color: var(--background);
+            overflow-x: hidden;
+        }
+        
+        /* Animações de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Controles de acessibilidade modernizados */
+        .accessibility-controls {
+            background: var(--gradient-primary);
+            color: var(--light);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+        
+        .accessibility-controls button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .accessibility-controls button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Cabeçalho moderno */
+        header {
+            background: var(--gradient-primary);
+            color: var(--light);
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header h1 {
+            margin-bottom: 20px;
+            font-size: 3.2rem;
+            font-weight: 700;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+        
+        .chemistry-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Navegação moderna */
+        nav {
+            background-color: var(--light);
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 5px;
+        }
+        
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 18px 22px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-secondary);
+            transition: var(--transition);
+        }
+        
+        nav a:hover, nav a:focus, nav a.active {
+            color: var(--accent);
+        }
+        
+        nav a:hover::after, nav a:focus::after, nav a.active::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Conteúdo principal */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        section {
+            margin-bottom: 100px;
+            animation: fadeIn 0.8s ease-out;
+            scroll-margin-top: 80px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            border-image: var(--gradient-secondary) 1;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-secondary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 18px;
+            font-size: 1.7rem;
+        }
+        
+        h4 {
+            color: var(--primary);
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Cards de conteúdo modernos */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card:hover::before {
+            width: 8px;
+        }
+        
+        .card h3, .card h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        
+        .card-icon {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .card p {
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        
+        /* Recursos multimídia modernizados */
+        .media-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 25px;
+        }
+        
+        .media-item {
+            flex: 1 1 300px;
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .media-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .media-item img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .media-item:hover img {
+            transform: scale(1.03);
+        }
+        
+        /* Formulários modernos */
+        form {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: var(--font-primary);
+            transition: var(--transition);
+            background-color: #fff;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        button, .btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        button::before, .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        button:hover::before, .btn:hover::before {
+            left: 100%;
+        }
+        
+        button:hover, button:focus, .btn:hover, .btn:focus {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--gradient-primary);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* Rodapé moderno */
+        footer {
+            background: var(--gradient-primary);
+            color: var(--light);
+            text-align: center;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Progress indicator */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--gradient-secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient-secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Modo de alto contraste */
+        .high-contrast {
+            --background: #000;
+            --contrast: #fff;
+            --light: #1a1a1a;
+            --primary: #fff;
+            --secondary: #ffff00;
+            --accent: #ff9900;
+            --gradient-primary: linear-gradient(135deg, #000 0%, #333 100%);
+            --gradient-secondary: linear-gradient(135deg, #ffff00 0%, #ff9900 100%);
+            --shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+            --shadow-hover: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Tamanho de fonte aumentado */
+        .large-text {
+            font-size: 1.15em;
+        }
+        
+        .larger-text {
+            font-size: 1.3em;
+        }
+        
+        /* Animações de entrada para elementos ao rolar a página */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Destaque para a seção ativa na navegação */
+        .section-active {
+            background-color: rgba(74, 144, 226, 0.05);
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-left: -15px;
+            transition: var(--transition);
+        }
+        
+        /* Responsividade aprimorada */
+        @media (max-width: 992px) {
+            header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .card-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: var(--light);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 99;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 0;
+                width: 100%;
+            }
+            
+            nav a {
+                padding: 15px 20px;
+                border-radius: 0;
+                text-align: center;
+            }
+            
+            header {
+                padding: 60px 0 40px;
+            }
+            
+            header h1 {
+                font-size: 2.3rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 1.9rem;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 50px 0 30px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .chemistry-icon {
+                font-size: 3rem;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .accessibility-controls {
+                justify-content: center;
+                padding: 10px;
+            }
+            
+            .accessibility-controls button {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            main {
+                padding: 40px 15px;
+            }
+            
+            section {
+                margin-bottom: 70px;
+            }
+            
+            .card, .media-item {
+                padding: 20px;
+            }
+            
+            .card-buttons {
+                flex-direction: column;
+            }
+            
+            .btn, button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de progresso -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Controles de acessibilidade -->
+    <div class="accessibility-controls">
+        <button id="contrast-toggle">Alto Contraste</button>
+        <button id="font-increase">A+</button>
+        <button id="font-decrease">A-</button>
+        <button id="font-reset">A</button>
+    </div>
+    
+    <!-- Cabeçalho -->
+    <header>
+        <div class="header-content">
+            <div class="chemistry-icon"></div>
+            <h1>Caixa de Apoio - Materiais Concretos de Química DUA</h1>
+            <p>Recursos para um ensino de Química acessível e inclusivo baseado no Desenho Universal para Aprendizagem</p>
+        </div>
+    </header>
+    
+    <!-- Navegação -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon"></span>
+                <span>Química DUA</span>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            <ul>
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#materiais">Materiais e Recursos</a></li>
+                <li><a href="#atividades">Atividades</a></li>
+                <li><a href="#professor">Para o Professor</a></li>
+                <li><a href="#acessibilidade">Acessibilidade</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <section id="inicio">
+            <h2>Bem-vindo à Caixa de Apoio de Materiais Concretos de Química DUA</h2>
+            <p>Este site foi desenvolvido para apoiar o ensino de Química baseado nos princípios do Desenho Universal para a Aprendizagem (DUA), promovendo um ambiente educacional acessível e inclusivo para todos os estudantes.</p>
+            
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">👁️</div>
+                    <h3>Múltiplos Meios de Representação</h3>
+                    <p>Oferecemos conteúdo em diversos formatos para atender a diferentes estilos de aprendizagem: visual, auditivo, cinestésico e mais.</p>
+                    <div class="card-buttons">
+                       <a href="https://drive.google.com/drive/folders/1LFo_y02fB8MpyZFczehHaNngr5pmGEWx?usp=sharing"><button class="btn-small">Ver Recursos</button></a> 
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">✍️</div>
+                    <h3>Múltiplos Meios de Ação e Expressão</h3>
+                    <p>Proporcionamos diversas formas de demonstrar o conhecimento adquirido, permitindo que cada estudante expresse seu aprendizado da maneira mais adequada.</p>
+                    <div class="card-buttons">
+                        <a href="https://drive.google.com/drive/folders/1ocXik7NdyTyaFQ7_q-N8duVNt5lst6x8?usp=sharing"><button class="btn-small">Ver Atividades</button></a>
+                        
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">💡</div>
+                    <h3>Múltiplos Meios de Envolvimento</h3>
+                    <p>Criamos oportunidades para aumentar o interesse e a motivação dos estudantes, tornando o aprendizado de Química mais significativo e relevante.</p>
+                    <div class="card-buttons">
+                        <a href="https://drive.google.com/drive/folders/1ocXik7NdyTyaFQ7_q-N8duVNt5lst6x8?usp=sharing"> <button class="btn-small">Ver Estratégias</button></a>
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="materiais">
+            <h2>Materiais e Recursos</h2>
+            
+            <h3>Manuais e Documentação</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">📘</div>
+                    <h4>Manual do Professor</h4>
+                    <p>Guia completo com instruções de uso, sugestões de atividades e adaptações para diferentes necessidades educacionais.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Baixar PDF</button>
+                        <button class="btn-small btn-secondary">Ouvir Áudio</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">📗</div>
+                    <h4>Manual do Aluno</h4>
+                    <p>Orientações para utilização dos materiais e realização das atividades de forma autônoma e acessível.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Baixar PDF</button>
+                        <button class="btn-small btn-secondary">Ouvir Áudio</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">📖</div>
+                    <h4>Glossário de Termos</h4>
+                    <p>Explicação de terminologia e simbologia utilizada nos materiais, com exemplos práticos e representações visuais.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Acessar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Recursos Visuais e Digitais</h3>
+            <div class="media-container">
+                <div class="media-item fade-in">
+                    <h4>Estrutura Atômica</h4>
+                    <p>Representação visual da estrutura atômica para compreensão de conceitos abstratos, com modelos 3D interativos.</p>
+                    <div class="card-buttons">
+                       <a href="https://drive.google.com/drive/folders/1-jOK-usZ4OiSuxKd2t_GnbX819SIQ8S6?usp=sharing"> <button class="btn-small">Ver modelos para impressão 3D</button></a>
+                       <a href="https://atomanimation.com/"><button class="btn-small btn-secondary">Acessar Modelo 3D interativo</button></a> 
+                    </div>
+                </div>
+                <div class="media-item fade-in">
+                    <h4>Ligações Químicas</h4>
+                    <p>Visualização de ligações iônicas, covalentes e metálicas com recortes de papel que mostram a formação das ligações.</p>
+                    <div class="card-buttons">
+                        <a href="https://drive.google.com/drive/folders/13nrbFzXHz9vBy2PDjgH7F-F3RQY9g-SX?usp=sharing"><button class="btn-small">Ver em Alta Resolução</button></a>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Recursos Audiovisuais</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">🎥</div>
+                    <h4>Vídeos Explicativos</h4>
+                    <p>Conteúdo em vídeo com legendas, descrição áudio e transcrição para atender a diferentes necessidades de acesso.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Acessar Playlist</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">👐</div>
+                    <h4>Conteúdo em LIBRAS</h4>
+                    <p>Vídeos com interpretação em Língua Brasileira de Sinais para estudantes surdos ou com deficiência auditiva.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Acessar Conteúdo</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🖥️</div>
+                    <h4>Simulações Interativas</h4>
+                    <p>Experimentos virtuais para complementar as atividades práticas, permitindo exploração segura de conceitos complexos.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Explorar Simulações</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Atividades -->
+        <section id="atividades">
+            <h2>Atividades e Expressão do Conhecimento</h2>
+            
+            <h3>Propostas de Atividades</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">🔬</div>
+                    <h4>Experimentos Práticos</h4>
+                    <p>Guias passo a passo para realização de experimentos com os materiais concretos, com adaptações para diferentes necessidades.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Ver Atividades</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">👥</div>
+                    <h4>Atividades em Grupo</h4>
+                    <p>Propostas colaborativas para desenvolvimento de habilidades sociais e trabalho em equipe, com papéis definidos para cada participante.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Ver Atividades</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🔍</div>
+                    <h4>Projetos Investigativos</h4>
+                    <p>Desafios que incentivam a pesquisa e o pensamento crítico, com diferentes níveis de complexidade e formas de apresentação.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Ver Projetos</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Formas de Avaliação</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">📝</div>
+                    <h4>Relatórios Diversificados</h4>
+                    <p>Opções para apresentação de resultados: escrito, áudio, vídeo ou multimodal, com rubricas de avaliação adaptáveis.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🎭</div>
+                    <h4>Apresentações Criativas</h4>
+                    <p>Possibilidades variadas para demonstração do aprendizado, incluindo apresentações orais, performances, maquetes e portfolios digitais.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">📊</div>
+                    <h4>Autoavaliação</h4>
+                    <p>Instrumentos para reflexão sobre o próprio processo de aprendizagem, com questionários adaptáveis e diários de bordo.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Para o Professor -->
+        <section id="professor">
+            <h2>Recursos para o Professor</h2>
+            
+            <h3>Orientações Pedagógicas</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">📋</div>
+                    <h4>Plano de Aula</h4>
+                    <p>Modelos adaptáveis para diferentes conteúdos e níveis de ensino, com sugestões de timing, recursos e avaliação.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Baixar Modelo</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🔄</div>
+                    <h4>Estratégias de Adaptação</h4>
+                    <p>Sugestões para personalizar atividades conforme necessidades dos alunos, com exemplos práticos e estudos de caso.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Ver Estratégias</button>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">✅</div>
+                    <h4>Avaliação Inclusiva</h4>
+                    <p>Instrumentos e critérios de avaliação alinhados com o DUA, com foco no progresso individual e múltiplas formas de demonstração do conhecimento.</p>
+                    <div class="card-buttons">
+                        <button class="btn-small">Conhecer Instrumentos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Acessibilidade -->
+        <section id="acessibilidade">
+            <h2>Acessibilidade</h2>
+            
+            <h3>Recursos de Acessibilidade do Site</h3>
+            <div class="card-container">
+                <div class="card fade-in">
+                    <div class="card-icon">⌨️</div>
+                    <h4>Navegação por Teclado</h4>
+                    <p>Todo o site pode ser navegado usando apenas o teclado, com indicação visual do foco e atalhos para facilitar a navegação.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">📢</div>
+                    <h4>Leitores de Tela</h4>
+                    <p>Compatível com os principais leitores de tela do mercado, com estrutura semântica adequada e textos alternativos descritivos.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🖼️</div>
+                    <h4>Texto Alternativo</h4>
+                    <p>Todas as imagens possuem descrições textuais detalhadas, permitindo que usuários com deficiência visual compreendam o conteúdo visual.</p>
+                </div>
+            </div>
+            
+            <h3>Dicas para Uso Acessível dos Materiais</h3>
+            <ul>
+                <li>Utilize os recursos de áudio para alunos com dificuldades de leitura ou deficiência visual</li>
+                <li>Explore as simulações virtuais para representar conceitos abstratos de forma mais concreta</li>
+                <li>Incentive diferentes formas de expressão do conhecimento, valorizando as habilidades individuais</li>
+                <li>Adapte as atividades conforme as necessidades específicas dos alunos, mantendo o mesmo objetivo de aprendizagem</li>
+                <li>Forneça tempo adicional e recursos de apoio quando necessário</li>
+                <li>Utilize os materiais concretos para tornar conceitos abstratos mais palpáveis e compreensíveis</li>
+            </ul>
+            
+            <div class="card fade-in" style="margin-top: 30px;">
+                <h4>Feedback de Acessibilidade</h4>
+                <p>Encontrou alguma barreira de acesso no site? Nos avise para que possamos melhorar!</p>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback">Seu feedback:</label>
+                        <textarea id="feedback" name="feedback" rows="4" placeholder="Descreva a barreira de acesso encontrada..."></textarea>
+                    </div>
+                    <button type="submit">Enviar Feedback</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre o Projeto</h3>
+                <p>Desenvolvido com base nos princípios do Desenho Universal para a Aprendizagem (DUA), promovendo educação química acessível e inclusiva.</p>
+                <p>Um projeto dedicado a tornar o ensino de Química mais equitativo para todos os estudantes.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: quimicadua@exemplo.com</p>
+                <p>Telefone: (XX) XXXX-XXXX</p>
+                <p>Endereço: Universidade Exemplo, Cidade - Estado</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <a href="#inicio">Início</a>
+                <a href="#materiais">Materiais e Recursos</a>
+                <a href="#atividades">Atividades</a>
+                <a href="#professor">Para o Professor</a>
+                <a href="#acessibilidade">Acessibilidade</a>
+            </div>
+            <div class="footer-section">
+                <h3>Conecte-se</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">t</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                </div>
+                <p style="margin-top: 20px;">Inscreva-se para receber atualizações:</p>
+                <form id="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu e-mail" required>
+                    </div>
+                    <button type="submit" class="btn-small">Inscrever</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Caixa de Apoio - Materiais Concretos de Química DUA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Botão Voltar ao Topo -->
+    <div class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</div>
+    
+    <script>
+        // Controles de acessibilidade
+        document.getElementById('contrast-toggle').addEventListener('click', function() {
+            document.body.classList.toggle('high-contrast');
+            // Salvar preferência
+            localStorage.setItem('highContrast', document.body.classList.contains('high-contrast'));
+        });
+        
+        document.getElementById('font-increase').addEventListener('click', function() {
+            if (document.body.classList.contains('large-text')) {
+                document.body.classList.remove('large-text');
+                document.body.classList.add('larger-text');
+            } else if (document.body.classList.contains('larger-text')) {
+                // Já está no máximo
+            } else {
+                document.body.classList.add('large-text');
+            }
+            // Salvar preferência
+            localStorage.setItem('fontSize', 
+                document.body.classList.contains('larger-text') ? 'larger' : 
+                document.body.classList.contains('large-text') ? 'large' : 'normal');
+        });
+        
+        document.getElementById('font-decrease').addEventListener('click', function() {
+            if (document.body.classList.contains('larger-text')) {
+                document.body.classList.remove('larger-text');
+                document.body.classList.add('large-text');
+            } else if (document.body.classList.contains('large-text')) {
+                document.body.classList.remove('large-text');
+            } else {
+                // Já está no mínimo
+            }
+            // Salvar preferência
+            localStorage.setItem('fontSize', 
+                document.body.classList.contains('larger-text') ? 'larger' : 
+                document.body.classList.contains('large-text') ? 'large' : 'normal');
+        });
+        
+        document.getElementById('font-reset').addEventListener('click', function() {
+            document.body.classList.remove('large-text', 'larger-text');
+            // Salvar preferência
+            localStorage.setItem('fontSize', 'normal');
+        });
+        
+        // Menu responsivo
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+            this.setAttribute('aria-expanded', 
+                this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('nav ul').classList.remove('active');
+                document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+        // Navegação suave para âncoras
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Ativar link de navegação correspondente à seção visível
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animações ao rolar a página
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Executar uma vez ao carregar a página
+        fadeInOnScroll();
+        
+        // Barra de progresso de rolagem
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+        
+        // Botão Voltar ao Topo
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Formulários
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado pelo seu feedback! Sua contribuição nos ajuda a melhorar a acessibilidade do site.');
+            this.reset();
+        });
+        
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Inscrição realizada com sucesso! Você receberá nossas atualizações por e-mail.');
+            this.reset();
+        });
+        
+        // Carregar preferências salvas
+        window.addEventListener('DOMContentLoaded', function() {
+            // Contraste
+            if (localStorage.getItem('highContrast') === 'true') {
+                document.body.classList.add('high-contrast');
+            }
+            
+            // Tamanho da fonte
+            const fontSize = localStorage.getItem('fontSize');
+            if (fontSize === 'large') {
+                document.body.classList.add('large-text');
+            } else if (fontSize === 'larger') {
+                document.body.classList.add('larger-text');
+            }
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navUl = document.querySelector('nav ul');
+            
+            if (!nav.contains(e.target) && navUl.classList.contains('active')) {
+                navUl.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+</body>
+</html>
